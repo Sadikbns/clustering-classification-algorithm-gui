@@ -1,7 +1,7 @@
 /** Shared Plotly styling. Colours come from the CSS tokens so dark mode works. */
-export const PALETTE = ['#2a44c8', '#e8830c', '#17a37a', '#c23b7a', '#7a5af8', '#0e9aa7', '#a8601a', '#5b7083', '#8fb339', '#d1495b',
-  '#3d8fe0', '#b8a100', '#6f3fa6', '#d97a9e', '#2f7d4a', '#8a6d3b', '#4b5fd1', '#e05a2b', '#3a9ca6', '#7d8a2f'];
-export const NOISE_COLOR = '#9aa5ad';
+export const PALETTE = ['#48375a', '#829552', '#4c592f', '#6a5680', '#a9ba78', '#444444', '#2f3a1c', '#8d7aa0', '#5f6b3a', '#6b6b6b',
+  '#c2cf95', '#5a4570', '#37421f', '#9b8aae', '#7f914f', '#555555', '#b5c48a', '#42315a', '#2c3518', '#7d6a92'];
+export const NOISE_COLOR = '#9a9f8e';
 
 export const colorFor = (id) => (id === -1 ? NOISE_COLOR : PALETTE[id % PALETTE.length]);
 export const clusterName = (id) => (id === -1 ? 'Noise' : `Cluster ${id + 1}`);

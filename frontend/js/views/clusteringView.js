@@ -205,7 +205,7 @@ export function mountClusteringView(root) {
   function renderTable() {
     if (!runs.length) {
       clear(tablePanel, h('header', {}, h('h2', {}, 'Comparison')),
-        h('p', { class: 'muted' }, 'Every run is added here so you can compare algorithms and parameters. The best value in each column is highlighted.'));
+        h('p', { class: 'muted' }, 'Run an algorithm to start comparing.'));
       return clear(compareGrid);
     }
     const best = bestIndexes();
@@ -229,7 +229,7 @@ export function mountClusteringView(root) {
           h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: sideBySide, onchange: (e) => { sideBySide = e.target.checked; renderGrid(); } }), 'Side-by-side scatter plots'),
           h('button', { class: 'btn btn-small', onclick: () => { runs = []; active = null; refresh(); } }, 'Clear runs'))),
       h('div', { class: 'table-wrap' }, h('table', { class: 'data-table' }, h('thead', {}, head), h('tbody', {}, rows))),
-      h('p', { class: 'muted', style: 'margin-top:.5rem' }, 'Click a row to inspect that run. Inertia is not comparable across different feature spaces; internal metrics use the distance chosen for each run.'));
+      h('p', { class: 'muted', style: 'margin-top:.5rem' }, 'Click a row to inspect a run.'));
     renderGrid();
   }
 
@@ -302,7 +302,7 @@ export function mountClusteringView(root) {
   // ---------- assemble
   clear(root, h('div', { class: 'stack' },
     h('section', { class: 'panel' },
-      h('header', {}, h('h2', {}, 'Algorithm'), h('span', { class: 'muted' }, 'Unsupervised — the class column is only used for external metrics')),
+      h('header', {}, h('h2', {}, 'Algorithm'), h('span', { class: 'muted' }, 'Unsupervised')),
       h('div', { class: 'stack' }, picker, description, formHost, h('div', { class: 'row' }, runBtn, runAllBtn, epsBtn))),
     notices,
     h('div', { class: 'split' }, stage, metricsPanel),

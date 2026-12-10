@@ -13,7 +13,7 @@ export function renderScatter(el, run, { dims = 2, colorBy = 'clusters', showCen
     values.forEach((v, i) => { if (v === g) idx.push(i); });
     const noise = colorBy === 'clusters' && g === -1;
     const name = colorBy === 'classes' ? String(classes[g]) : clusterName(g);
-    const color = noise ? '#9aa5ad' : PALETTE[g % PALETTE.length];
+    const color = noise ? '#9a9f8e' : PALETTE[g % PALETTE.length];
     const trace = {
       type: is3d ? 'scatter3d' : 'scattergl', mode: 'markers', name: `${name} (${idx.length})`,
       x: idx.map((i) => coords[i][0]), y: idx.map((i) => coords[i][1]),

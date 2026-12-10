@@ -63,7 +63,7 @@ export function mountClassificationView(root) {
 
     const summary = h('section', { class: 'panel' },
       h('header', {}, h('h2', {}, 'Model comparison'),
-        h('span', { class: 'muted' }, `${data.train_size} train / ${data.test_size} test rows (${100 - testPct}/${testPct} split) · macro-averaged`)),
+        h('span', { class: 'muted' }, `${data.train_size} train · ${data.test_size} test · macro-averaged`)),
       h('div', { class: 'table-wrap' }, h('table', { class: 'data-table' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Model'), h('th', {}, 'Accuracy'), h('th', {}, 'Precision'), h('th', {}, 'Recall'), h('th', {}, 'F1'),
           hasCv && h('th', {}, `CV accuracy (${rs.find((r) => r.cv).cv.folds}-fold)`), hasCv && h('th', {}, 'CV F1'), h('th', {}, 'Time'))),
@@ -96,14 +96,13 @@ export function mountClassificationView(root) {
 
   clear(root, h('div', { class: 'stack' },
     h('section', { class: 'panel' },
-      h('header', {}, h('h2', {}, 'Classifiers'), h('span', { class: 'muted' }, `Supervised — ${100 - testPct}% train / ${testPct}% test, stratified`)),
+      h('header', {}, h('h2', {}, 'Classifiers'), h('span', { class: 'muted' }, `Supervised · ${100 - testPct}/${testPct} split`)),
       h('div', { class: 'stack' },
         h('div', { class: 'grid-compare', style: 'grid-template-columns:repeat(auto-fit,minmax(260px,1fr))' }, modelBlocks),
         h('div', { class: 'row' },
           h('label', { class: 'check' }, cvChk, 'Also run k-fold cross-validation'),
           h('label', { class: 'check' }, 'Folds', cvK)),
-        h('div', { class: 'row' }, runBtn,
-          h('span', { class: 'muted' }, 'Preprocessing is fitted on the training rows only, so the test set stays unseen.')))),
+        h('div', { class: 'row' }, runBtn))),
     warnHost, results));
 
   updateNotes();

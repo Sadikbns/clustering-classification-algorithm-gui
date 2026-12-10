@@ -2,39 +2,97 @@
 @font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --paper: #edf1ee;
-  --surface: #fbfcfb;
-  --sunken: #e4eae6;
-  --ink: #16262b;
-  --ink-soft: #51636a;
-  --rule: #d2dad6;
-  --rule-strong: #b3c0ba;
-  --accent: #2a44c8;
-  --accent-strong: #1f34a0;
-  --accent-soft: #e2e7fa;
-  --good: #17795a;
-  --warn-bg: #fff1d1;
-  --warn-ink: #6b4700;
-  --warn-line: #e6c068;
-  --error: #b3261e;
-  --error-bg: #fde8e6;
-  --plot-grid: #dde4e0;
+  color-scheme: light;
+
+  /* Brand palette */
+  --sage: #829552;
+  --olive: #4c592f;
+  --gray: #444444;
+  --black: #000000;
+  --plum: #48375a;
+
+  /* Surfaces */
+  --paper: #f4f5ef;
+  --surface: #ffffff;
+  --sunken: #eaedde;
+  --ink: #141414;
+  --ink-soft: #444444;
+  --rule: #e1e4d7;
+  --rule-strong: #cfd4c1;
+
+  /* Accents */
+  --accent: #4c592f;
+  --accent-strong: #3a4423;
+  --accent-soft: #e9edd9;
+  --on-accent: #ffffff;
+  --sage-soft: #eef1e4;
+  --plum-soft: #ede8f2;
+  --good: #4c592f;
+
+  --warn-bg: #fbf3da;
+  --warn-ink: #6f5410;
+  --warn-line: #e6cf8b;
+  --error: #8f2f2f;
+  --error-bg: #f9e6e4;
+  --plot-grid: #e6e9dd;
+
+  /* Liquid glass */
+  --glass-bg: color-mix(in srgb, var(--surface) 68%, transparent);
+  --glass-bg-soft: color-mix(in srgb, var(--surface) 46%, transparent);
+  --glass-stroke: color-mix(in srgb, #ffffff 72%, transparent);
+  --glass-highlight: rgba(255, 255, 255, .7);
+  --glass-sheen: rgba(255, 255, 255, .42);
+  --glass-tint: color-mix(in srgb, var(--sage) 12%, transparent);
+  --glass-shadow: 0 18px 48px -24px rgba(20, 20, 20, .42);
+  --glass-blur: blur(20px) saturate(170%);
 
   --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
-  --r-panel: 8px;
-  --r-control: 4px;
-  --shadow-panel: 0 1px 0 rgba(22, 38, 43, .04), 0 8px 24px -16px rgba(22, 38, 43, .25);
+  --r-panel: 16px;
+  --r-control: 10px;
+  --r-pill: 999px;
+  --shadow-panel: 0 1px 2px rgba(20, 20, 20, .04), 0 14px 34px -22px rgba(20, 20, 20, .30);
+  --shadow-raised: 0 10px 24px -14px rgba(72, 55, 90, .45);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--sage) 40%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1a1d; --surface: #162429; --sunken: #1c2e33;
-    --ink: #e6efec; --ink-soft: #9db1b3; --rule: #28393e; --rule-strong: #3a5057;
-    --accent: #8ea2ff; --accent-strong: #aab9ff; --accent-soft: #212d5c;
-    --good: #55c79f; --warn-bg: #3a2f12; --warn-ink: #f3d487; --warn-line: #7a6325;
-    --error: #ff8f86; --error-bg: #3a1c1a; --plot-grid: #25373c;
-    --shadow-panel: 0 1px 0 rgba(0, 0, 0, .3), 0 8px 24px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+    --paper: #12150d;
+    --surface: #1b2013;
+    --sunken: #232a19;
+    --ink: #f0f2e9;
+    --ink-soft: #b9bfa8;
+    --rule: #2b321e;
+    --rule-strong: #3d4629;
+    --accent: #a9bb72;
+    --accent-strong: #c2d18f;
+    --accent-soft: #2c381b;
+    --on-accent: #171c0f;
+    --sage-soft: #232b18;
+    --plum-soft: #2b2334;
+    --good: #a9bb72;
+    --warn-bg: #3a3016;
+    --warn-ink: #f0d79a;
+    --warn-line: #6f5c22;
+    --error: #ff9c94;
+    --error-bg: #3a1f1e;
+    --plot-grid: #2a311d;
+
+    /* Liquid glass */
+    --glass-bg: color-mix(in srgb, var(--surface) 62%, transparent);
+    --glass-bg-soft: color-mix(in srgb, var(--surface) 42%, transparent);
+    --glass-stroke: rgba(255, 255, 255, .14);
+    --glass-highlight: rgba(255, 255, 255, .16);
+    --glass-sheen: rgba(255, 255, 255, .1);
+    --glass-tint: color-mix(in srgb, var(--sage) 16%, transparent);
+    --glass-shadow: 0 20px 50px -24px rgba(0, 0, 0, .8);
+    --glass-blur: blur(22px) saturate(160%);
+    --shadow-panel: 0 1px 0 rgba(0, 0, 0, .35), 0 16px 34px -22px rgba(0, 0, 0, .75);
+    --shadow-raised: 0 10px 24px -14px rgba(0, 0, 0, .6);
+    --ring: 0 0 0 3px color-mix(in srgb, var(--sage) 35%, transparent);
   }
 }

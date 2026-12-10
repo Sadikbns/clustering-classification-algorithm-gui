@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clustering &amp; Classification Lab</title>
+  <meta name="description" content="Compare K-Means, K-Medoids, AGNES, DIANA and DBSCAN clustering and Naive Bayes / KNN classifiers on 11 datasets.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Clustering &amp; Classification Lab</h1>
+    <p>Data mining · TP 4 — compare unsupervised and supervised algorithms on the same data</p>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Dataset and preprocessing"></aside>
+
+    <main class="main">
+      <div class="tabs" role="tablist" aria-label="Mode">
+        <button class="tab" role="tab" id="tab-clustering" aria-selected="true" aria-controls="view-clustering">Clustering</button>
+        <button class="tab" role="tab" id="tab-classification" aria-selected="false" aria-controls="view-classification">Classification</button>
+      </div>
+      <section id="view-clustering" role="tabpanel" aria-labelledby="tab-clustering"></section>
+      <section id="view-classification" role="tabpanel" aria-labelledby="tab-classification" hidden></section>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="vendor/plotly.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

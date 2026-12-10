@@ -1,0 +1,40 @@
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --paper: #edf1ee;
+  --surface: #fbfcfb;
+  --sunken: #e4eae6;
+  --ink: #16262b;
+  --ink-soft: #51636a;
+  --rule: #d2dad6;
+  --rule-strong: #b3c0ba;
+  --accent: #2a44c8;
+  --accent-strong: #1f34a0;
+  --accent-soft: #e2e7fa;
+  --good: #17795a;
+  --warn-bg: #fff1d1;
+  --warn-ink: #6b4700;
+  --warn-line: #e6c068;
+  --error: #b3261e;
+  --error-bg: #fde8e6;
+  --plot-grid: #dde4e0;
+
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --r-panel: 8px;
+  --r-control: 4px;
+  --shadow-panel: 0 1px 0 rgba(22, 38, 43, .04), 0 8px 24px -16px rgba(22, 38, 43, .25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1a1d; --surface: #162429; --sunken: #1c2e33;
+    --ink: #e6efec; --ink-soft: #9db1b3; --rule: #28393e; --rule-strong: #3a5057;
+    --accent: #8ea2ff; --accent-strong: #aab9ff; --accent-soft: #212d5c;
+    --good: #55c79f; --warn-bg: #3a2f12; --warn-ink: #f3d487; --warn-line: #7a6325;
+    --error: #ff8f86; --error-bg: #3a1c1a; --plot-grid: #25373c;
+    --shadow-panel: 0 1px 0 rgba(0, 0, 0, .3), 0 8px 24px -16px rgba(0, 0, 0, .7);
+  }
+}
